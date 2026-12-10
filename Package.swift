@@ -3,10 +3,9 @@
 //
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Emitted per release by scripts/generate-spm-manifest.mjs in
-// github.com/NativeScript/ios. The target set mirrors the assets the release
-// publishes: the rolling "next" channel builds iOS only, so its manifests omit
-// the visionOS product/targets (SwiftPM eagerly downloads every binaryTarget
-// in a resolved manifest, and a target without an uploaded asset would break
+// github.com/NativeScript/ios. Every target points at an asset of the
+// release's GitHub Release (SwiftPM eagerly downloads every binaryTarget in a
+// resolved manifest, so a target without an uploaded asset would break
 // resolution for every consumer of that version).
 //
 // Copyright OpenJS Foundation and other contributors, https://openjsf.org
@@ -31,7 +30,7 @@
 
 import PackageDescription
 
-let nsVersion = "9.1.2-next.2026-12-10-48456816977"
+let nsVersion = "9.1.2-next.2026-12-10-48608944822"
 let releaseBase = "https://github.com/NativeScript/ios/releases/download/v\(nsVersion)"
 
 let package = Package(
@@ -39,6 +38,8 @@ let package = Package(
     platforms: [
         .iOS(.v15),
         .macCatalyst(.v15),
+        // XROS_DEPLOYMENT_TARGET of the frameworks; .v2 needs tools-version 6.0.
+        .visionOS("2.0"),
     ],
     products: [
         // iOS family (iphoneos + iphonesimulator + Mac Catalyst). Apps built by
@@ -47,28 +48,45 @@ let package = Package(
         // For embedding NativeScript into an existing app: also bundles default
         // iOS SDK metadata, used when the host provides none of its own.
         .library(name: "NativeScriptSDK", targets: ["NativeScript", "TKLiveSync", "NativeScriptLeakProbe", "NativeScriptDefaultMetadata"]),
+        // visionOS family (xros + xrsimulator)
+        .library(name: "NativeScriptVisionOS", targets: ["NativeScriptVisionOS", "TKLiveSyncVisionOS", "NativeScriptLeakProbeVisionOS"]),
     ],
     dependencies: [],
     targets: [
         .binaryTarget(
             name: "NativeScript",
             url: "\(releaseBase)/NativeScript.xcframework.zip",
-            checksum: "bf4ef16f0af3b7715b3d2773545ad0e7e8e3b936cbe87b48ddf07632e28dc281"
+            checksum: "c8d762aafcffe3a73a9cdc67afb9974b5d7466c13c717717a76f3b9b20b224bc"
         ),
         .binaryTarget(
             name: "TKLiveSync",
             url: "\(releaseBase)/TKLiveSync.xcframework.zip",
-            checksum: "a7c98d5cf8ad3dab5cd75bf0429f9dcbd0c0d1dfbfc27196d17e7337ec0e2edd"
+            checksum: "bad95478273d1a7953c3346bcf959358f0ce75488888c40f78eb33b3b5cb2898"
         ),
         .binaryTarget(
             name: "NativeScriptLeakProbe",
             url: "\(releaseBase)/NativeScriptLeakProbe.xcframework.zip",
-            checksum: "776a7ca3a15fbc86d3029ce99caf84eee3449287bf3a5790840dbb962ae1f310"
+            checksum: "b32b9835a1463336a8cbe54359787481aea4c54e97d985371aa2982a9e76b0e7"
         ),
         .binaryTarget(
             name: "NativeScriptDefaultMetadata",
             url: "\(releaseBase)/NativeScriptDefaultMetadata.xcframework.zip",
-            checksum: "160c7835e7da7387cf78b14b17a50c3ef3ea79c1752ded5327d8eed003151bfe"
+            checksum: "52883dfdf43b6e48be2aa45bb6bed5ba298493424908fa63abdea73207454889"
+        ),
+        .binaryTarget(
+            name: "NativeScriptVisionOS",
+            url: "\(releaseBase)/NativeScript.visionos.xcframework.zip",
+            checksum: "39de42e8403c32485ff2023ae3593d1d236f81541049680db871c536445300b2"
+        ),
+        .binaryTarget(
+            name: "TKLiveSyncVisionOS",
+            url: "\(releaseBase)/TKLiveSync.visionos.xcframework.zip",
+            checksum: "72d37b82824507d60c13b6e6fa388e29133d046f017cf36367bf6436e9e1368f"
+        ),
+        .binaryTarget(
+            name: "NativeScriptLeakProbeVisionOS",
+            url: "\(releaseBase)/NativeScriptLeakProbe.visionos.xcframework.zip",
+            checksum: "305980475e77f566d845ce6bd1e0777610bdb2082fb4a1ecc948e179e1f5d475"
         ),
     ]
 )
