@@ -30,7 +30,7 @@
 
 import PackageDescription
 
-let nsVersion = "9.1.2-next.2026-12-10-48608944822"
+let nsVersion = "9.2.0-next.2026-12-11-48877744192"
 let releaseBase = "https://github.com/NativeScript/ios/releases/download/v\(nsVersion)"
 
 let package = Package(
@@ -40,6 +40,8 @@ let package = Package(
         .macCatalyst(.v15),
         // XROS_DEPLOYMENT_TARGET of the frameworks; .v2 needs tools-version 6.0.
         .visionOS("2.0"),
+        // TVOS_DEPLOYMENT_TARGET of the frameworks.
+        .tvOS(.v15),
     ],
     products: [
         // iOS family (iphoneos + iphonesimulator + Mac Catalyst). Apps built by
@@ -50,43 +52,60 @@ let package = Package(
         .library(name: "NativeScriptSDK", targets: ["NativeScript", "TKLiveSync", "NativeScriptLeakProbe", "NativeScriptDefaultMetadata"]),
         // visionOS family (xros + xrsimulator)
         .library(name: "NativeScriptVisionOS", targets: ["NativeScriptVisionOS", "TKLiveSyncVisionOS", "NativeScriptLeakProbeVisionOS"]),
+        // tvOS family (appletvos + appletvsimulator)
+        .library(name: "NativeScriptTvOS", targets: ["NativeScriptTvOS", "TKLiveSyncTvOS", "NativeScriptLeakProbeTvOS"]),
     ],
     dependencies: [],
     targets: [
         .binaryTarget(
             name: "NativeScript",
             url: "\(releaseBase)/NativeScript.xcframework.zip",
-            checksum: "c8d762aafcffe3a73a9cdc67afb9974b5d7466c13c717717a76f3b9b20b224bc"
+            checksum: "403b660d78e0aa0bcd4c6ceb6c2026de60d10665cdac05e24433ab4541244c5d"
         ),
         .binaryTarget(
             name: "TKLiveSync",
             url: "\(releaseBase)/TKLiveSync.xcframework.zip",
-            checksum: "bad95478273d1a7953c3346bcf959358f0ce75488888c40f78eb33b3b5cb2898"
+            checksum: "d670d190218439df2cd9681eb87921413897c54f6805d3563bd3ca772e89c500"
         ),
         .binaryTarget(
             name: "NativeScriptLeakProbe",
             url: "\(releaseBase)/NativeScriptLeakProbe.xcframework.zip",
-            checksum: "b32b9835a1463336a8cbe54359787481aea4c54e97d985371aa2982a9e76b0e7"
+            checksum: "21cdafbeb8b1514cb0992bf6b044ba501e700e96ffbcd1c811559df637bd8cc4"
         ),
         .binaryTarget(
             name: "NativeScriptDefaultMetadata",
             url: "\(releaseBase)/NativeScriptDefaultMetadata.xcframework.zip",
-            checksum: "52883dfdf43b6e48be2aa45bb6bed5ba298493424908fa63abdea73207454889"
+            checksum: "9cbcaf04d172879e2ab1a3741e8d7f70c50076aa24aef4d3ad14722b3657e6d4"
         ),
         .binaryTarget(
             name: "NativeScriptVisionOS",
             url: "\(releaseBase)/NativeScript.visionos.xcframework.zip",
-            checksum: "39de42e8403c32485ff2023ae3593d1d236f81541049680db871c536445300b2"
+            checksum: "7efe78212920158a7528555e63a8fb8a107dce46fbd470160ef76a785cda7eef"
         ),
         .binaryTarget(
             name: "TKLiveSyncVisionOS",
             url: "\(releaseBase)/TKLiveSync.visionos.xcframework.zip",
-            checksum: "72d37b82824507d60c13b6e6fa388e29133d046f017cf36367bf6436e9e1368f"
+            checksum: "2d01cb2257b0855ef94cbd5bf0a56cba46f4fec4cee9df64518bea3877fed6f9"
         ),
         .binaryTarget(
             name: "NativeScriptLeakProbeVisionOS",
             url: "\(releaseBase)/NativeScriptLeakProbe.visionos.xcframework.zip",
-            checksum: "305980475e77f566d845ce6bd1e0777610bdb2082fb4a1ecc948e179e1f5d475"
+            checksum: "2fa26079f068110c68eea412ae3674658ec673005334a3b8d931326f2175eaab"
+        ),
+        .binaryTarget(
+            name: "NativeScriptTvOS",
+            url: "\(releaseBase)/NativeScript.tvos.xcframework.zip",
+            checksum: "e8386886c6a7f6171ee2d5b9ab393eee183dc4923f063a7c4125e6715bcac144"
+        ),
+        .binaryTarget(
+            name: "TKLiveSyncTvOS",
+            url: "\(releaseBase)/TKLiveSync.tvos.xcframework.zip",
+            checksum: "b163100c21c1fe1c7299fe2b72d3a440d5363e5b2a9d5d832f9a39833c592596"
+        ),
+        .binaryTarget(
+            name: "NativeScriptLeakProbeTvOS",
+            url: "\(releaseBase)/NativeScriptLeakProbe.tvos.xcframework.zip",
+            checksum: "1a346f2d351399095547c12872f8004d45c46e096949a5e0d38770813cfa1223"
         ),
     ]
 )
