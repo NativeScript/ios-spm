@@ -30,7 +30,7 @@
 
 import PackageDescription
 
-let nsVersion = "9.2.0-next.2026-12-14-49384503430"
+let nsVersion = "9.2.0-next.2026-12-15-49439305326"
 let releaseBase = "https://github.com/NativeScript/ios/releases/download/v\(nsVersion)"
 
 let package = Package(
@@ -53,22 +53,22 @@ let package = Package(
         .binaryTarget(
             name: "NativeScript",
             url: "\(releaseBase)/NativeScript.xcframework.zip",
-            checksum: "5f83e34709e77555873075cf6b94913fb48cdb312404f049e00cb1615b6d2b6f"
+            checksum: "5212e5ef076b95142b3dbf331f23e43e64588469a295f85cf2e43d0c878fa4c8"
         ),
         .binaryTarget(
             name: "TKLiveSync",
             url: "\(releaseBase)/TKLiveSync.xcframework.zip",
-            checksum: "9427654c7bbaba38ff04be92a295ae34e8bff266423ae19ecdb8815b1df366ef"
+            checksum: "f17e34a5bdc6342970df8fca009ae16d8af63dd9ab51db250a172f3bddfa149e"
         ),
         .binaryTarget(
             name: "NativeScriptLeakProbe",
             url: "\(releaseBase)/NativeScriptLeakProbe.xcframework.zip",
-            checksum: "aed4ce53f03bd52db26010f4de5db48c110e29206f2c7099d2144f257ab070f0"
+            checksum: "41b1cffba132d422c4dc52dc812d51967c866a86fad744eecfaa6f8801b4cb4b"
         ),
         .binaryTarget(
             name: "NativeScriptDefaultMetadata",
             url: "\(releaseBase)/NativeScriptDefaultMetadata.xcframework.zip",
-            checksum: "57d509678113d8d816ed8ecefe0511b1d537bbc1e5d6d831776b0cbb27c24b92"
+            checksum: "0b4fd4d66605499c9275e8892331231e2f50513e041f75c592ab53ae9de1e5e9"
         ),
 
     ]
