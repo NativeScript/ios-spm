@@ -30,7 +30,7 @@
 
 import PackageDescription
 
-let nsVersion = "9.2.1"
+let nsVersion = "9.2.2-next.2026-12-30-52649291875"
 let releaseBase = "https://github.com/NativeScript/ios/releases/download/v\(nsVersion)"
 
 let package = Package(
@@ -38,10 +38,6 @@ let package = Package(
     platforms: [
         .iOS(.v15),
         .macCatalyst(.v15),
-        // XROS_DEPLOYMENT_TARGET of the frameworks; .v2 needs tools-version 6.0.
-        .visionOS("2.0"),
-        // TVOS_DEPLOYMENT_TARGET of the frameworks.
-        .tvOS(.v15),
     ],
     products: [
         // iOS family (iphoneos + iphonesimulator + Mac Catalyst). Apps built by
@@ -51,63 +47,29 @@ let package = Package(
         // iOS SDK metadata, used when the host provides none of its own.
         .library(name: "NativeScriptSDK", targets: ["NativeScript", "TKLiveSync", "NativeScriptLeakProbe", "NativeScriptDefaultMetadata"]),
 
-        // visionOS family (xros + xrsimulator)
-        .library(name: "NativeScriptVisionOS", targets: ["NativeScriptVisionOS", "TKLiveSyncVisionOS", "NativeScriptLeakProbeVisionOS"]),
-        // tvOS family (appletvos + appletvsimulator)
-        .library(name: "NativeScriptTvOS", targets: ["NativeScriptTvOS", "TKLiveSyncTvOS", "NativeScriptLeakProbeTvOS"]),
     ],
     dependencies: [],
     targets: [
         .binaryTarget(
             name: "NativeScript",
             url: "\(releaseBase)/NativeScript.xcframework.zip",
-            checksum: "cd6d42baa683f6effb81c0483860673e5b8a4d9744adaa75a36f496f74cb1358"
+            checksum: "bba5821f826001effe95e36b78f55c346dfe0d14d5d57b0fd8494d03aef4427e"
         ),
         .binaryTarget(
             name: "TKLiveSync",
             url: "\(releaseBase)/TKLiveSync.xcframework.zip",
-            checksum: "3b409a80e135448376c733509acda1271bc739b9f2037af6882b45e2d8c427b1"
+            checksum: "3d96d164f5bfb887e8c67e9c0caafcdbef62ca4176992947909e13bbaee492a4"
         ),
         .binaryTarget(
             name: "NativeScriptLeakProbe",
             url: "\(releaseBase)/NativeScriptLeakProbe.xcframework.zip",
-            checksum: "f984fb7597ce6889dd55edd8ea96c69eaa7085288bc6126de8ccf964aed2763d"
+            checksum: "d872cd0fb613b88ac77d947075def269d3dcf3f3fe0b2c3b73c8cdd66ec1b8a5"
         ),
         .binaryTarget(
             name: "NativeScriptDefaultMetadata",
             url: "\(releaseBase)/NativeScriptDefaultMetadata.xcframework.zip",
-            checksum: "f6493de663dab90ab9cb82e1e0bd9fc949055c8ab8755e39c5d0668d096f8d31"
+            checksum: "9358f5401789d2267e53b2ce61cd25b64ecb067f97d4720176ffe87527274a57"
         ),
 
-        .binaryTarget(
-            name: "NativeScriptVisionOS",
-            url: "\(releaseBase)/NativeScript.visionos.xcframework.zip",
-            checksum: "03836a48aec976109e3ebd12e1559ac5762c9642edf535c54f52261e51c57df3"
-        ),
-        .binaryTarget(
-            name: "TKLiveSyncVisionOS",
-            url: "\(releaseBase)/TKLiveSync.visionos.xcframework.zip",
-            checksum: "e40f92658b73d3696b972c64763ba38b625cee093943aa4edef9f08acbf87a82"
-        ),
-        .binaryTarget(
-            name: "NativeScriptLeakProbeVisionOS",
-            url: "\(releaseBase)/NativeScriptLeakProbe.visionos.xcframework.zip",
-            checksum: "3a4ad5cea262852c0cb7fade74eb82d1de49eaf4b8da14f571f946bd67c7da68"
-        ),
-        .binaryTarget(
-            name: "NativeScriptTvOS",
-            url: "\(releaseBase)/NativeScript.tvos.xcframework.zip",
-            checksum: "2ef616747ac9d17975ee4c04e2abc0075ae3d51b29c6ff4ee26018d7504dffbb"
-        ),
-        .binaryTarget(
-            name: "TKLiveSyncTvOS",
-            url: "\(releaseBase)/TKLiveSync.tvos.xcframework.zip",
-            checksum: "bd4928819a3bb255f16bf65f673b28da2841c6573b70f62771db10ae521cccfa"
-        ),
-        .binaryTarget(
-            name: "NativeScriptLeakProbeTvOS",
-            url: "\(releaseBase)/NativeScriptLeakProbe.tvos.xcframework.zip",
-            checksum: "fe9afb88e33c4dbc8fdd99e2ba4dd030641189368365843b878ee51df53ba26c"
-        ),
     ]
 )
